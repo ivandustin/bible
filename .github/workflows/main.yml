@@ -6,11 +6,13 @@ jobs:
     steps:
     - uses: actions/checkout@v3
     - run: pipx install poetry
+    # virtualenv 21 requires Python 3.10 or later for project environments.
+    - run: pipx runpip poetry install 'virtualenv<21'
     - uses: actions/setup-python@v4
       with:
         python-version: '3.9'
         cache: 'poetry'
-    - run: poetry install
+    - run: poetry install --no-root
     - run: poetry run pytest
     - run: poetry run flake8 tests
     - run: poetry run black tests --check
